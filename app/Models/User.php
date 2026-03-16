@@ -38,6 +38,14 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    protected $casts = [
+        'date_inscription' => 'datetime',
+        'email_notifications' => 'boolean',
+        'push_notifications' => 'boolean',
+        'show_phone' => 'boolean',
+        'show_email' => 'boolean',
+    ];
+
     protected $appends = [
         'avatar_url',
     ];
@@ -87,18 +95,6 @@ class User extends Authenticatable
     public function exportsGenerated()
     {
         return $this->hasMany(Export::class, 'generated_by');
-    }
-
-    protected function casts(): array
-    {
-        return [
-            'password' => 'hashed',
-            'date_inscription' => 'datetime',
-            'email_notifications' => 'boolean',
-            'push_notifications' => 'boolean',
-            'show_phone' => 'boolean',
-            'show_email' => 'boolean',
-        ];
     }
 
     public function getAvatarUrlAttribute(): ?string

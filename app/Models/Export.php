@@ -18,13 +18,10 @@ class Export extends Model
         'generated_at',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'filtres' => 'array',
-            'generated_at' => 'datetime',
-        ];
-    }
+    protected $casts = [
+        'filtres' => 'array',
+        'generated_at' => 'datetime',
+    ];
 
     public function generatedBy()
     {

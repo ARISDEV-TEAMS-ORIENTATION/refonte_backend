@@ -28,13 +28,10 @@ class Evenement extends Model
         'image_url',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'date_debut' => 'datetime',
-            'date_fin' => 'datetime',
-        ];
-    }
+    protected $casts = [
+        'date_debut' => 'datetime',
+        'date_fin' => 'datetime',
+    ];
 
     public function responsable()
     {

@@ -15,12 +15,9 @@ class Notification extends Model
         'lu',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'lu' => 'boolean',
-        ];
-    }
+    protected $casts = [
+        'lu' => 'boolean',
+    ];
 
     public function user()
     {

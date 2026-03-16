@@ -19,12 +19,9 @@ class Rapport extends Model
         'id_createur',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'generated_at' => 'datetime',
-        ];
-    }
+    protected $casts = [
+        'generated_at' => 'datetime',
+    ];
 
     public function createur()
     {

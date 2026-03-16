@@ -47,7 +47,7 @@ class ProfileController extends Controller
         }
 
         $user->update([
-            'password' => $validated['password'],
+            'password' => Hash::make($validated['password']),
         ]);
 
         return response()->json([

@@ -1,28 +1,23 @@
-# Récupérer les dernier s modificiations dans github
-git pull
+# AFPD Backend (Laravel 8 / PHP 8.0)
 
-# Installer les dépendances
-composer install
+Ce projet a ete retrograde vers Laravel 8 afin de pouvoir fonctionner avec PHP 8.0.0.
 
-# Créer un fichier .env à la racine de ton projet
+## Prerequis
+- PHP 8.0.x (8.0.0 OK)
+- Composer 2
+- MySQL (recommande) ou SQLite (tests)
 
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=adpd_db
-DB_USERNAME=root
-DB_PASSWORD
+## Installation
+1. `composer install`
+2. `cp .env.example .env`
+3. Configurer les variables `DB_*` dans `.env`
+4. `php artisan key:generate`
+5. `php artisan migrate --seed`
+6. `php artisan storage:link`
 
-# Migration des tables
+## Lancer le serveur
+- `php artisan serve`
 
-php artisan migrate:seed --force
-
-# Créer un link pour les fichier
-
-php artisan storage:link
-
-
-
-
-# Extension pour visualiser les donneée s de la bd
-Database Client JDBC
+## Notes
+- `composer.lock` est regenere automatiquement a l'installation (il a ete supprime car il etait verrouille sur Laravel 12).
+- Si tu as plusieurs PHP, verifie `php -v` et utilise le binaire PHP 8.0.0 pour composer (ex: `php /path/to/composer install`).

@@ -20,14 +20,11 @@ class InscriptionEvenement extends Model
         'statut_inscription',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'presence' => 'boolean',
-            'date_inscription' => 'datetime',
-            'date_presence' => 'datetime',
-        ];
-    }
+    protected $casts = [
+        'presence' => 'boolean',
+        'date_inscription' => 'datetime',
+        'date_presence' => 'datetime',
+    ];
 
     public function user()
     {
